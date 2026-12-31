@@ -49,7 +49,7 @@
         I&rsquo;m a senior at the Awty International School in Houston, applying to study mechanical
         engineering. On FRC Team 5829 I&rsquo;m president, lead programmer and driver. I
         wrote the code that lets our robot score while it drives, and I lead a
-        <a href="drive.html">3D robot simulator</a> that runs in the browser, so we can test and compare
+        <a href="sim.html">3D robot simulator</a> that runs in the browser, so we can test and compare
         designs before we build them. For my IB Physics Extended Essay I built a launcher to test how
         backspin and topspin change how far a ball flies.
       </p>
@@ -176,9 +176,9 @@
         </figure>
       </div>
 
-      <article class="project" id="drive" aria-labelledby="drive-title">
-        <div>
-          <h3 class="project__title" id="drive-title">3D robotics simulator</h3>
+      <article class="project" id="sim" aria-labelledby="sim-title">
+        <div id="drive">
+          <h3 class="project__title" id="sim-title">3D robot simulator</h3>
           <p class="project__meta">Project lead, 2026. Runs in the browser, built with AI-assisted development.</p>
           <p>
             Building a robot to find out whether a design works is slow and expensive. This simulator combines
@@ -187,17 +187,17 @@
             original design, which has to turn its whole chassis to aim.
           </p>
           <p>
-            Drivers train in it and programmers test autonomous paths. It also has an original method for finding
+            Drivers train in it and programmers test autonomous paths. I also came up with its method for finding
             a robot&rsquo;s moving parts automatically from its CAD. In wheels-off-ground tests, simulated wheel
             speed matched the real robot with a mean absolute error below 0.02 m/s.
           </p>
           <p>
-            ITKAN, a robotics organization that supports 75 FIRST teams and more than 1,500 students, invited
-            us to bring the platform to its teams and develop it together.
+            ITKAN, a robotics organization that supports 75 FIRST teams and more than 1,500 students, asked to use the platform and develop it with us. Before this, I put our robot into CloSim, an
+            existing Unity simulator.
           </p>
           <p class="project__links">
             <a href="https://drive-trainer-5829.vercel.app/">Open the simulator</a>
-            <a href="drive.html">Read the write-up</a>
+            <a href="sim.html">Read the write-up</a>
             <a href="https://github.com/DavidCui5829/frc-drive-trainer">See the code</a>
           </p>
         </div>
@@ -256,23 +256,6 @@
         <figure class="project__media">
           <img src="images/robot-2026.jpg" width="1200" height="799" loading="lazy" alt="Team 5829's robot on the field, with blue 5829 bumpers and a hopper full of yellow foam balls. More balls sit on the floor around it and one is in the air." />
           <figcaption>Our 2026 robot on the field.</figcaption>
-        </figure>
-      </article>
-
-      <article class="project" id="sim" aria-labelledby="sim-title">
-        <div>
-          <h3 class="project__title" id="sim-title">Robot model in CloSim</h3>
-          <p class="project__meta">Earlier project, 2026. CloSim is an existing Unity-based FRC simulator.</p>
-          <p>
-            Before the 3D simulator above, which is a separate platform, I put a model of ours into
-            CloSim, matched its frame size, weight, gearing and drivetrain to the real robot, and wrote its
-            auto-aim script. Drivers could practice shooting on the move before the robot was finished.
-          </p>
-          <p class="project__links"><a href="sim.html">Read the write-up</a></p>
-        </div>
-        <figure class="project__media">
-          <img src="images/unity-sim.jpg" width="1200" height="780" loading="lazy" alt="A practice match in the CloSim simulator, with the Team 5829 robot model in the foreground collecting yellow balls." />
-          <figcaption>A practice match in CloSim with our robot in the foreground.</figcaption>
         </figure>
       </article>
 

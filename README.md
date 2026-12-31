@@ -8,11 +8,11 @@ of `index.html` that keep section links (like `#violin`) landing on their sectio
 portfolio/
 ├── index.html         # home: engineering, research, entrepreneurship, community, violin, recognition, contact
 ├── sotm.html          # write-up: shoot-on-the-move targeting system
-├── drive.html         # write-up: browser-based 3D robotics simulator (current platform)
-├── sim.html           # write-up: earlier robot model in CloSim (Unity)
+├── sim.html           # write-up: 3D robot simulator, with the earlier CloSim work at the bottom
+├── drive.html         # forwards to sim.html so earlier links keep working
 ├── styles.css         # all styling, shared by every page
 ├── sotm-diagram.svg   # vector diagram used on sotm.html
-├── sim-diagram.svg    # loop diagram used on sim.html
+├── sim-diagram.svg    # earlier CloSim diagram, kept for old links
 ├── *-diagram-tall.svg # narrow versions of both diagrams, shown on phones
 ├── fonts/             # the three typefaces as WOFF2, served from this site, with their OFL licenses
 ├── images/            # photos, screenshots and logos (all JPEG, each under 150 KB)

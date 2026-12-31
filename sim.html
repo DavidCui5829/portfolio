@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Robot model in CloSim | David Cui</title>
-<meta name="description" content="How I brought our FRC robot into CloSim, a Unity-based simulator, so drivers and programmers could practice before the real robot was finished." />
+<title>3D robot simulator | David Cui</title>
+<meta name="description" content="A browser-based 3D robot simulator built on real motor tests, robot settings and CAD models, for trying robot designs without building each one." />
 <link rel="canonical" href="https://dczhportfolio.vercel.app/sim.html" />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://dczhportfolio.vercel.app/sim.html" />
-<meta property="og:title" content="Robot model in CloSim, by David Cui" />
-<meta property="og:description" content="Bringing an FRC robot into a Unity simulator so drivers and programmers can practice before the real robot is finished." />
+<meta property="og:title" content="3D robot simulator, by David Cui" />
+<meta property="og:description" content="A browser-based 3D robot simulator built on real motor tests, robot settings and CAD models, for trying robot designs without building each one." />
 <meta property="og:image" content="https://dczhportfolio.vercel.app/og-icon.png" />
 <meta name="theme-color" content="#f3f5ef" />
 <link rel="icon" href="favicon.ico" sizes="any" />
@@ -40,71 +40,119 @@
 <main id="main" class="page">
   <a class="page__back" href="index.html#sim">Back to engineering</a>
 
-  <p class="page__meta">FRC Team 5829, CloSim, Unity 2023.2.22f1</p>
-  <h1>Robot model in CloSim</h1>
+  <p class="page__meta">Project lead, 2026. Runs in the browser, built with AI-assisted development.</p>
+  <h1>3D robot simulator</h1>
   <p class="page__lede">
-    I brought our team&rsquo;s robot into <strong>CloSim</strong>, a Unity-based FRC simulator, so we
-    could rehearse autonomous routines and practice shooting <strong>before the real robot was
-    finished</strong>, instead of competing for time on one physical robot.
+    I started this as a driver training game, then expanded it so our team can try more robot designs
+    <strong>without building a prototype of each one</strong>. It simulates what the motors, battery and
+    wheels do, and we can test autonomous routes in it too.
   </p>
-  <div class="note"><p>
-    This is my earlier simulation project, a robot model inside an existing Unity simulator. The browser-based
-    <a href="drive.html">3D robotics simulator</a> I lead now is a separate platform.
-  </p></div>
-
-  <h2>Why it exists</h2>
-  <p>
-    On an FRC team, the physical robot is the bottleneck. There is one of it, it is often half taken
-    apart, and drivers, programmers and strategists all need time on it. A simulator removes that
-    bottleneck. If the field, the robot and the controls live in software, people can practice in
-    parallel, and a bad autonomous routine fails in the sim instead of breaking real hardware.
+  <p class="project__links">
+    <a href="https://drive-trainer-5829.vercel.app/">Open the simulator</a>
+    <a href="https://github.com/DavidCui5829/frc-drive-trainer">See the code</a>
   </p>
 
   <figure>
-    <picture class="diagram">
-      <source media="(max-width: 700px)" srcset="sim-diagram-tall.svg" width="380" height="560" />
-      <img src="sim-diagram.svg" width="760" height="360" alt="Diagram of the simulator loop. A custom robot model is imported into Unity physics, which works with an auto-aim script that uses the same aiming math as our robot. Drivers and programmers practice together in a shared session, and what they learn feeds back into our code before it goes on the real robot." />
-    </picture>
-    <figcaption>The sim uses its own script with the same aiming math as our robot. It does not run the robot&rsquo;s code.</figcaption>
+    <img src="images/drive-5829.jpg" width="1200" height="660" alt="The browser simulator: a 3D model of Team 5829's robot with blue 5829 bumpers driving on the 2026 field toward the blue goal, with rows of yellow balls behind it." />
+    <figcaption>Our 2026 robot in the simulator, on the 2026 FRC field.</figcaption>
   </figure>
 
-  <h2>What I worked on</h2>
+  <h2>Why I made it</h2>
   <p>
-    My focus was making the simulator match our real robot, so practice in the sim carries over to the
-    field.
+    Our team doesn&rsquo;t have the space or money for a full practice field, so we often find design problems only at
+    competition, when there is little time to fix them. In the simulator we can find some of them earlier.
   </p>
 
+  <h2>What goes into it</h2>
+  <ul>
+    <li><strong>Motor tests on our real robot.</strong> The simulated drive motors are set from recorded logs.</li>
+    <li><strong>Settings from our robot code.</strong> These include motor limits, control settings and shot tables.</li>
+    <li><strong>CAD models.</strong> The robots come from their CAD, and the field from FIRST&rsquo;s official field CAD.</li>
+  </ul>
+  <p>
+    The simulator is modeled on our robot&rsquo;s code and uses its settings, but it does not run that code itself.
+  </p>
+
+  <h2>Finding a robot&rsquo;s moving parts</h2>
+  <p>
+    A CAD export doesn&rsquo;t say which parts move, and setting that up by hand is tedious. I came up with a way to
+    find them automatically. The simulator compares two CAD models of the same robot, one at rest and one with its
+    parts moved. It matches the pieces in both models and groups the ones that moved the same way. That also shows
+    where each part turns, or which way it slides.
+  </p>
+  <p>
+    It only finds parts that were moved in the second model, so each result still has to be checked.
+  </p>
+
+  <h2>Checking it against the real robot</h2>
+  <p>
+    I gave the real robot and the simulator the same motor voltage and compared their wheel speeds. The
+    <strong>mean absolute error was below 0.02 m/s</strong>, in a test that wasn&rsquo;t used to set up the
+    simulator. It isn&rsquo;t perfect. After a sudden start the real wheel overshoots for about 40 milliseconds, and the
+    simulated one doesn&rsquo;t. The wheels were off the ground, so this says nothing about grip on carpet, which I
+    haven&rsquo;t checked yet.
+  </p>
+  <h3>A problem I noticed by driving</h3>
+  <p>
+    I drive our real robot, so I could tell the simulated one was turning too slowly. Comparing it with real driving
+    logs showed why: the simulator was squaring the joystick input, which our robot doesn&rsquo;t do. With the stick
+    pushed halfway, it now turns at 5.7 radians per second instead of 2.4.
+  </p>
+
+  <h2>Comparing two robot designs</h2>
+  <p>
+    Our 2026 robot has to turn its whole body to aim. We also have an experimental robot with a turret that turns on its
+    own. I brought both into the simulator and compared them with a teammate. The turret gave us better ball control,
+    because it could shoot on the move much more easily. That is what we saw while driving, not a measured score.
+  </p>
   <figure>
-    <img src="images/robot-field.jpg" width="1200" height="800" loading="lazy" alt="Team 5829's robot on the competition field next to a red field structure, its hopper full of yellow foam balls, with more balls scattered across the carpet." />
-    <figcaption>The real robot, which the sim model is built to match.</figcaption>
+    <img src="images/drive-turret.jpg" width="1200" height="660" loading="lazy" alt="The turret robot in the simulator, with blue 9995 bumpers and a round turret on its left side, facing the blue goal." />
+    <figcaption>Our experimental turret robot on the same simulated field.</figcaption>
   </figure>
 
+  <h2>Practice and autonomous routes</h2>
+  <p>
+    Drivers can practice with a controller from the same view they have in a match. Programmers can load the path files
+    we use on the real robot and watch the simulated one follow a route before we try it for real.
+  </p>
+  <figure>
+    <img src="images/drive-home.jpg" width="1200" height="780" loading="lazy" alt="The simulator's home screen, titled Drive Trainer, with buttons for Singleplayer, Multiplayer and Robots, and models of the Team 5829 and Team 9128 robots on either side." />
+    <figcaption>The home screen, with robots from our team and ITKAN&rsquo;s Team 9128.</figcaption>
+  </figure>
+
+  <h2>Working with ITKAN</h2>
+  <p>
+    ITKAN, a robotics organization that supports 75 FIRST teams and more than 1,500 students, asked to use the
+    simulator and develop it with us.
+  </p>
+
+  <h2>Who did what</h2>
+  <p>
+    I decided what to build, tested it, compared it with the robot I drive, and sent back what was wrong.
+    <strong>Claude and Codex wrote nearly all of the code.</strong> For example, game balls were passing through solid
+    parts of a robot. The AI&rsquo;s first fix left them sitting on the back rail, outside the net, so I rejected it and
+    had it fixed again.
+  </p>
+  <p>
+    A team mentor suggested importing robots and wrote the first prototype of that feature. A collaborator from ITKAN
+    worked on the menus, and a teammate compared the two robot designs with me. The simulator is built on three.js and a
+    rewrite of PathPlanner&rsquo;s path code, with ideas from other FRC simulators.
+  </p>
+
+  <h2 id="closim">Before this: CloSim</h2>
+  <p>
+    My earlier simulation work was in CloSim, an existing Unity-based FRC simulator and a separate platform. I imported
+    our 2026 robot, matched its frame size, weight, gearing and drivetrain, and wrote its auto-aim script with the same
+    logic as my <a href="sotm.html">shoot-on-the-move code</a>. I also set up shared sessions so a driver and a
+    programmer could practice on the same field before the real robot was finished.
+  </p>
+  <figure>
+    <img src="images/unity-sim.jpg" width="1200" height="780" loading="lazy" alt="A match running in CloSim with the Team 5829 robot on the field collecting and scoring yellow balls, and a live scoreboard." />
+    <figcaption>A match in CloSim with our robot on the field.</figcaption>
+  </figure>
   <figure>
     <img src="images/unity-editor.jpg" width="1200" height="718" loading="lazy" alt="The CloSim Unity editor showing the Team 5829 robot model, with the Build Frame settings (frame size, robot weight, gear ratio, drivetrain) and the Auto Aim script in the inspector." />
     <figcaption>Our robot model in CloSim, with the build-frame and auto-aim settings in the inspector.</figcaption>
-  </figure>
-
-  <h3>Robot model and build frame</h3>
-  <p>
-    I imported our 2026 robot into the sim and configured its build frame (frame size, weight, gear ratio
-    and drivetrain) to match the real one, so practice in the sim is closer to driving the physical robot.
-  </p>
-  <h3>Auto-aim targeting</h3>
-  <p>
-    I wrote the sim&rsquo;s auto-aim script using the same velocity-compensated logic as my
-    <a href="sotm.html">shoot-on-the-move code</a>, so the simulated robot aims the way the real one does
-    and drivers can practice realistic shots before touching the physical robot.
-  </p>
-  <h3>Multiplayer practice</h3>
-  <p>
-    I set up shared sessions so a driver and a programmer can be on the same simulated field at once,
-    which is how real practice and strategy work actually happen.
-  </p>
-
-  <h2>See it run</h2>
-  <figure>
-    <img src="images/unity-sim.jpg" width="1200" height="780" loading="lazy" alt="A match running in CloSim with the Team 5829 robot on the field collecting and scoring yellow balls, and a live scoreboard." />
-    <figcaption>A match running in CloSim with our robot on the field.</figcaption>
   </figure>
 </main>
 
