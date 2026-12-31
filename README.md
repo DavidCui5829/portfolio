@@ -15,7 +15,7 @@ portfolio/
 ├── sim-diagram.svg    # earlier CloSim diagram, kept for old links
 ├── *-diagram-tall.svg # narrow versions of both diagrams, shown on phones
 ├── fonts/             # the three typefaces as WOFF2, served from this site, with their OFL licenses
-├── images/            # photos, screenshots and logos (all JPEG, each under 150 KB)
+├── images/            # photos, screenshots and logos (JPEG, most under 200 KB)
 ├── video/             # short clips, H.264 MP4, loaded only when someone presses play
 ├── violin/            # short link /violin that forwards to /#violin (for apps that drop the #)
 └── README.md

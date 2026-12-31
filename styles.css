@@ -382,6 +382,7 @@ a:hover { color: var(--pine-dk); text-decoration-thickness: 2px; }
 .page strong { color: var(--ink); font-weight: 600; }
 .page figure { margin: 32px 0; }
 .page figure img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 4px; background: var(--white); }
+.page figure video { display: block; width: 100%; height: auto; border-radius: 4px; background: var(--ink); }
 /* phones get a tall version of each diagram so its labels stay readable */
 @media (max-width: 700px) { .page .diagram img { max-width: 440px; margin-inline: auto; } }
 .page figcaption { margin-top: 8px; font-family: var(--display); font-size: 0.85rem; line-height: 1.45; color: var(--muted); }
