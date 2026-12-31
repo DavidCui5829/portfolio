@@ -47,8 +47,8 @@
     <div class="hero__about">
       <p class="hero__lede">
         I&rsquo;m a senior at the Awty International School in Houston, applying to study mechanical
-        engineering. On FRC Team 5829 I&rsquo;m president, lead programmer and driver. I
-        wrote the code that lets our robot score while it drives, and I lead a
+        engineering. On FRC Team 5829 I&rsquo;m president, lead programmer and driver. I wrote most of the
+        aiming logic that lets our robot score while it drives, and I lead a
         <a href="sim.html">3D robot simulator</a> that runs in the browser, so we can test and compare
         designs before we build them. For my IB Physics Extended Essay I built a launcher to test how
         backspin and topspin change how far a ball flies.
@@ -158,7 +158,7 @@
         <li><span class="timeline__year">2023</span><p>Joined Awtybots, FRC Team 5829, and spent my first season on the build crew assembling swerve drive modules.</p></li>
         <li><span class="timeline__year">2024</span><p>Became the robot&rsquo;s driver. The team&rsquo;s only two programmers graduated that spring.</p></li>
         <li><span class="timeline__year">2025</span><p>Learned the robot&rsquo;s code and wrote every autonomous routine that season. Became team president.</p></li>
-        <li><span class="timeline__year">2026</span><p>Wrote shoot-on-the-move as lead programmer. Best season in the team&rsquo;s 10 years: 19th of 181 Texas teams and a FIRST World Championship qualifier.</p></li>
+        <li><span class="timeline__year">2026</span><p>Wrote most of the shoot-on-the-move aiming logic as lead programmer. Best season in the team&rsquo;s 10 years: 19th of 181 Texas teams and a FIRST World Championship qualifier.</p></li>
       </ol>
 
       <div class="snapshots" role="group" aria-label="Photos from FRC competitions">
@@ -239,12 +239,13 @@
           <p class="project__meta">FRC Team 5829, 2026 season, written in Java</p>
           <p>
             Our robot has no turret, so the whole chassis has to aim, and stopping to line up every shot
-            costs time. The ball keeps the robot&rsquo;s velocity after it leaves the shooter, so my code aims at a shifted
+            costs time. The ball keeps the robot&rsquo;s velocity after it leaves the shooter, so the code aims at a shifted
             point instead of the goal. It looks up the flight time for that distance and repeats the
             calculation 15 times so the aim can settle.
           </p>
           <p>
-            In testing it scored on more than 90% of shots taken while moving. I also tuned the PID and feedforward control for the shooter&rsquo;s flywheels. Shots still miss when the
+            As programming lead, I wrote most of the aiming logic. Two teammates helped tune it and a mentor
+            reviewed my code. In testing it scored on more than 90% of shots taken while moving. I also tuned the PID and feedforward control for the shooter&rsquo;s flywheels. Shots still miss when the
             robot changes direction suddenly.
           </p>
           <p class="project__links">
