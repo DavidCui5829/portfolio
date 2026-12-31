@@ -6,9 +6,10 @@ of `index.html` that keep section links (like `#violin`) landing on their sectio
 
 ```
 portfolio/
-├── index.html         # home: engineering, research, community, violin, recognition, contact
+├── index.html         # home: engineering, research, entrepreneurship, community, violin, recognition, contact
 ├── sotm.html          # write-up: shoot-on-the-move targeting system
-├── sim.html           # write-up: robot simulator in CloSim (Unity)
+├── drive.html         # write-up: browser-based 3D robotics simulator (current platform)
+├── sim.html           # write-up: earlier robot model in CloSim (Unity)
 ├── styles.css         # all styling, shared by every page
 ├── sotm-diagram.svg   # vector diagram used on sotm.html
 ├── sim-diagram.svg    # loop diagram used on sim.html

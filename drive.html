@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>3D robotics simulator | David Cui</title>
+<meta name="description" content="A browser-based 3D robotics simulator built on real drivetrain measurements, control settings and CAD models, for testing robot designs before building them." />
+<link rel="canonical" href="https://dczhportfolio.vercel.app/drive.html" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://dczhportfolio.vercel.app/drive.html" />
+<meta property="og:title" content="3D robotics simulator, by David Cui" />
+<meta property="og:description" content="A browser-based 3D robotics simulator built on real drivetrain measurements, control settings and CAD models, for testing robot designs before building them." />
+<meta property="og:image" content="https://dczhportfolio.vercel.app/og-icon.png" />
+<meta name="theme-color" content="#f3f5ef" />
+<link rel="icon" href="favicon.ico" sizes="any" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<link rel="preload" href="fonts/source-serif-4-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="fonts/schibsted-grotesk-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="fonts/schibsted-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="wordmark" href="index.html">David Cui</a>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="index.html#engineering">Engineering</a>
+      <a href="index.html#research">Research</a>
+      <a href="index.html#entrepreneurship">Entrepreneurship</a>
+      <a href="index.html#community">Community</a>
+      <a href="index.html#violin">Violin</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="page">
+  <a class="page__back" href="index.html#drive">Back to engineering</a>
+
+  <p class="page__meta">Project lead, 2026. Browser-based, with AI-assisted development.</p>
+  <h1>3D robotics simulator</h1>
+  <p class="page__lede">
+    A physics simulator that runs in a web browser, built on measurements from our real robot. We use it to test
+    and compare robot designs <strong>before making a prototype</strong>, train drivers and try autonomous paths.
+  </p>
+  <p class="project__links">
+    <a href="https://drive-trainer-5829.vercel.app/">Open the simulator</a>
+    <a href="https://github.com/DavidCui5829/frc-drive-trainer">See the code</a>
+  </p>
+
+  <figure>
+    <img src="images/drive-5829.jpg" width="1200" height="660" alt="The browser simulator: a 3D model of Team 5829's robot with blue 5829 bumpers driving on the 2026 field toward the blue goal, with rows of yellow balls behind it." />
+    <figcaption>Our 2026 robot in the simulator, on the 2026 FRC field.</figcaption>
+  </figure>
+
+  <h2>Why simulate</h2>
+  <p>
+    A robot design is expensive to test once it is metal. In the simulator, a design
+    can be driven while it is still a CAD model, with physics based on our real robot.
+  </p>
+
+  <h2>What it is built from</h2>
+  <ul>
+    <li><strong>Drivetrain measurements.</strong> Motor behavior is fitted to logs recorded on our real robot.</li>
+    <li><strong>Control settings.</strong> Gear ratios, current limits, controller gains and shooter tables come from our robot projects.</li>
+    <li><strong>CAD models.</strong> The robots come from their CAD, and the field from the official field CAD.</li>
+  </ul>
+  <p>
+    The simulator does not run the robot&rsquo;s own code. The behavior was rebuilt for the browser in JavaScript
+    using those values.
+  </p>
+
+  <h2>Checking it against the robot</h2>
+  <p>
+    In wheels-off-ground tests, simulated wheel speed matched the real robot&rsquo;s with a
+    <strong>mean absolute error below 0.02 m/s</strong>. That checks the motor and gearing model. It does not
+    check grip, collisions or how the robot moves across carpet.
+  </p>
+
+  <h2>Comparing two designs</h2>
+  <p>
+    Our 2026 robot has no turret, so the whole chassis turns to aim. A turret can keep pointing at the goal
+    while the robot drives in another direction. We put both designs in the simulator and compared them on the same
+    field.
+  </p>
+  <figure>
+    <img src="images/drive-turret.jpg" width="1200" height="660" loading="lazy" alt="The turret robot in the simulator, with blue 9995 bumpers and a round turret on its left side, facing the blue goal." />
+    <figcaption>The turret design, driven on the same simulated field.</figcaption>
+  </figure>
+
+  <h2>Finding the moving parts in a CAD model</h2>
+  <p>
+    A CAD export does not say which parts move. Our original method uses two exports of the same robot, one folded and
+    one fully extended. It matches the two point by point and groups the parts that moved together. From how each
+    group moved, it works out whether it is a turret, hood, intake or another mechanism, and where it turns or
+    slides. The user then checks each one. It finds the movement between the two exports, not
+    the mechanism&rsquo;s physical limits.
+  </p>
+
+  <h2>Training drivers and testing autonomous paths</h2>
+  <p>
+    Drivers can practice alone or together, in drills or full matches. Programmers can load their autonomous
+    paths and see whether a routine works before it goes on the robot.
+  </p>
+  <figure>
+    <img src="images/drive-home.jpg" width="1200" height="780" loading="lazy" alt="The simulator's home screen, titled Drive Trainer, with buttons for Singleplayer, Multiplayer and Robots, and models of the Team 5829 and Team 9128 robots on either side." />
+    <figcaption>The home screen, with robots from our team and ITKAN&rsquo;s Team 9128.</figcaption>
+  </figure>
+
+  <h2>Working with ITKAN</h2>
+  <p>
+    ITKAN, a robotics organization that supports 75 FIRST teams and more than 1,500 students, invited us to
+    bring the platform to its teams and develop it together. Its Team 9128 is credited in the simulator.
+  </p>
+
+  <h2>Who did what</h2>
+  <p>
+    I lead the project, deciding what it should model, which robot data it uses and how it is checked.
+    <strong>Most of the code was written with AI coding assistants</strong> under my direction. The robot designs
+    and robot code it draws on are the work of whole teams, and collaborators have contributed to the platform.
+  </p>
+</main>
+
+<footer class="site-footer">
+  <p>&copy; 2026 Zhihao David Cui</p>
+  <p><a href="index.html">Home</a></p>
+</footer>
+
+</body>
+</html>

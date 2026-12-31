@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Robot simulator | David Cui</title>
+<title>Robot model in CloSim | David Cui</title>
 <meta name="description" content="How I brought our FRC robot into CloSim, a Unity-based simulator, so drivers and programmers could practice before the real robot was finished." />
 <link rel="canonical" href="https://dczhportfolio.vercel.app/sim.html" />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://dczhportfolio.vercel.app/sim.html" />
-<meta property="og:title" content="Robot simulator, by David Cui" />
+<meta property="og:title" content="Robot model in CloSim, by David Cui" />
 <meta property="og:description" content="Bringing an FRC robot into a Unity simulator so drivers and programmers can practice before the real robot is finished." />
 <meta property="og:image" content="https://dczhportfolio.vercel.app/og-icon.png" />
 <meta name="theme-color" content="#f3f5ef" />
@@ -29,6 +29,7 @@
     <nav class="site-nav" aria-label="Sections">
       <a href="index.html#engineering">Engineering</a>
       <a href="index.html#research">Research</a>
+      <a href="index.html#entrepreneurship">Entrepreneurship</a>
       <a href="index.html#community">Community</a>
       <a href="index.html#violin">Violin</a>
       <a href="index.html#contact">Contact</a>
@@ -40,12 +41,16 @@
   <a class="page__back" href="index.html#sim">Back to engineering</a>
 
   <p class="page__meta">FRC Team 5829, CloSim, Unity 2023.2.22f1</p>
-  <h1>Robot simulator</h1>
+  <h1>Robot model in CloSim</h1>
   <p class="page__lede">
     I brought our team&rsquo;s robot into <strong>CloSim</strong>, a Unity-based FRC simulator, so we
     could rehearse autonomous routines and practice shooting <strong>before the real robot was
     finished</strong>, instead of competing for time on one physical robot.
   </p>
+  <div class="note"><p>
+    This is my earlier simulation project, a robot model inside an existing Unity simulator. The browser-based
+    <a href="drive.html">3D robotics simulator</a> I lead now is a separate platform.
+  </p></div>
 
   <h2>Why it exists</h2>
   <p>
@@ -58,9 +63,9 @@
   <figure>
     <picture class="diagram">
       <source media="(max-width: 700px)" srcset="sim-diagram-tall.svg" width="380" height="560" />
-      <img src="sim-diagram.svg" width="760" height="360" alt="Diagram of the simulator loop. A custom robot model is imported into Unity physics, which feeds simulated sensors to the same control code the real robot runs. Drivers and programmers practice together in a shared session, and what they learn feeds back into the control code before it goes on the real robot." />
+      <img src="sim-diagram.svg" width="760" height="360" alt="Diagram of the simulator loop. A custom robot model is imported into Unity physics, which works with an auto-aim script that uses the same aiming math as our robot. Drivers and programmers practice together in a shared session, and what they learn feeds back into our code before it goes on the real robot." />
     </picture>
-    <figcaption>The sim closes the same loop as the real robot, sensors in and commands out, just in software.</figcaption>
+    <figcaption>The sim uses its own script with the same aiming math as our robot. It does not run the robot&rsquo;s code.</figcaption>
   </figure>
 
   <h2>What I worked on</h2>
@@ -82,12 +87,11 @@
   <h3>Robot model and build frame</h3>
   <p>
     I imported our 2026 robot into the sim and configured its build frame (frame size, weight, gear ratio
-    and drivetrain) so it moves like the real thing. That way driver practice and autonomous tuning
-    transfer to the physical robot.
+    and drivetrain) to match the real one, so practice in the sim is closer to driving the physical robot.
   </p>
   <h3>Auto-aim targeting</h3>
   <p>
-    I wrote the sim&rsquo;s auto-aim script using the same velocity-compensated logic as my
+    I wrote the sim&rsquo;s auto-aim script using the same velocity-compensated logic as our
     <a href="sotm.html">shoot-on-the-move code</a>, so the simulated robot aims the way the real one does
     and drivers can practice realistic shots before touching the physical robot.
   </p>

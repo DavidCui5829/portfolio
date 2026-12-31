@@ -4,12 +4,12 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>David Cui | Engineering, robotics and research</title>
-<meta name="description" content="David Cui is a senior at the Awty International School in Houston applying to study mechanical engineering. Robotics team president and lead programmer, launcher builder, podcast co-founder and violinist." />
+<meta name="description" content="David Cui is a senior at the Awty International School in Houston applying to study mechanical engineering. Robotics team president, lead of a browser-based 3D robot simulator, launcher builder, podcast co-founder and violinist." />
 <link rel="canonical" href="https://dczhportfolio.vercel.app/" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://dczhportfolio.vercel.app/" />
 <meta property="og:title" content="David Cui" />
-<meta property="og:description" content="Mechanical engineering applicant. Robotics team president and lead programmer, launcher builder, podcast co-founder and violinist." />
+<meta property="og:description" content="Mechanical engineering applicant. Robotics team president, lead of a browser-based 3D robot simulator, launcher builder, podcast co-founder and violinist." />
 <meta property="og:image" content="https://dczhportfolio.vercel.app/og-icon.png" />
 <meta name="theme-color" content="#f3f5ef" />
 <link rel="icon" href="favicon.ico" sizes="any" />
@@ -30,6 +30,7 @@
     <nav class="site-nav" aria-label="Sections">
       <a href="#engineering">Engineering</a>
       <a href="#research">Research</a>
+      <a href="#entrepreneurship">Entrepreneurship</a>
       <a href="#community">Community</a>
       <a href="#violin">Violin</a>
       <a href="#contact">Contact</a>
@@ -46,11 +47,13 @@
     <div class="hero__about">
       <p class="hero__lede">
         I&rsquo;m a senior at the Awty International School in Houston, applying to study mechanical
-        engineering. For my IB Physics Extended Essay I built a launcher to measure how spin changes a
-        ball&rsquo;s flight. On FRC Team 5829, where I&rsquo;m president, lead programmer and driver, I
-        wrote the code that lets our robot score while it drives.
+        engineering. On FRC Team 5829 I&rsquo;m president, lead programmer and driver, and I lead a
+        <a href="drive.html">3D robot simulator</a> that runs in the browser, so we can test and compare
+        designs before we build them. For my IB Physics Extended Essay I built a launcher to test how
+        backspin and topspin change how far a ball flies.
       </p>
       <p class="hero__links">
+        <a href="https://drive-trainer-5829.vercel.app/">Try the simulator</a>
         <a href="mailto:davidcuizhh1@gmail.com">Email</a>
         <a href="https://github.com/DavidCui5829">GitHub</a>
         <a href="https://www.linkedin.com/in/david-cui-1b2bb72b3">LinkedIn</a>
@@ -132,7 +135,7 @@
           <div><dt>Name</dt><dd>Zhihao (David) Cui</dd></div>
           <div><dt>Class</dt><dd>2027</dd></div>
           <div><dt>School</dt><dd>Awty International School, Houston</dd></div>
-          <div><dt>Revised</dt><dd>October 2026</dd></div>
+          <div><dt>Revised</dt><dd>December 2026</dd></div>
           <div><dt>Intended major</dt><dd>Mechanical engineering</dd></div>
         </dl>
       </figcaption>
@@ -145,7 +148,8 @@
     <div class="section__body">
       <p class="section__intro">
         I joined my school&rsquo;s robotics team in 2023 to build things. Two years later I was
-        writing most of its code. The work here runs from a launcher I built on my own to the systems
+        writing most of its code. I&rsquo;ve since been a technical lead at 14 competitions, and the team has earned nine honors in my
+        three years. The work here runs from a 3D simulator to a launcher I built on my own and the systems
         on our competition robot.
       </p>
 
@@ -153,7 +157,7 @@
         <li><span class="timeline__year">2023</span><p>Joined Awtybots, FRC Team 5829, and spent my first season on the build crew assembling swerve drive modules.</p></li>
         <li><span class="timeline__year">2024</span><p>Became the robot&rsquo;s driver. The team&rsquo;s only two programmers graduated that spring.</p></li>
         <li><span class="timeline__year">2025</span><p>Learned the robot&rsquo;s code and wrote every autonomous routine that season. Became team president.</p></li>
-        <li><span class="timeline__year">2026</span><p>Wrote shoot-on-the-move as lead programmer. Best season in the team&rsquo;s 10 years: 19th of 181 Texas teams and a FIRST World Championship qualifier.</p></li>
+        <li><span class="timeline__year">2026</span><p>Led shoot-on-the-move as lead programmer. Best season in the team&rsquo;s 10 years: 19th of 181 Texas teams and a FIRST World Championship qualifier.</p></li>
       </ol>
 
       <div class="snapshots" role="group" aria-label="Photos from FRC competitions">
@@ -171,23 +175,54 @@
         </figure>
       </div>
 
+      <article class="project" id="drive" aria-labelledby="drive-title">
+        <div>
+          <h3 class="project__title" id="drive-title">3D robotics simulator</h3>
+          <p class="project__meta">Project lead, 2026. Runs in the browser, built with AI-assisted development.</p>
+          <p>
+            Building a robot to find out whether a design works is slow and expensive. This simulator combines
+            drivetrain measurements from our real robot, its control settings and its CAD model, so we can test
+            and compare designs before making a prototype. We used it to compare a turret robot with our
+            original design, which has to turn its whole chassis to aim.
+          </p>
+          <p>
+            Drivers train in it and programmers test autonomous paths. It also has an original method for finding
+            a robot&rsquo;s moving parts automatically from its CAD. In wheels-off-ground tests, simulated wheel
+            speed matched the real robot with a mean absolute error below 0.02 m/s.
+          </p>
+          <p>
+            ITKAN, a robotics organization that supports 75 FIRST teams and more than 1,500 students, invited
+            us to bring the platform to its teams and develop it together.
+          </p>
+          <p class="project__links">
+            <a href="https://drive-trainer-5829.vercel.app/">Open the simulator</a>
+            <a href="drive.html">Read the write-up</a>
+            <a href="https://github.com/DavidCui5829/frc-drive-trainer">See the code</a>
+          </p>
+        </div>
+        <figure class="project__media">
+          <img src="images/drive-5829.jpg" width="1200" height="660" loading="lazy" alt="The browser simulator: a 3D model of Team 5829's robot with blue 5829 bumpers driving on the 2026 field toward the blue goal, with rows of yellow balls behind it." />
+          <figcaption>Our 2026 robot in the simulator, built from its CAD model.</figcaption>
+        </figure>
+      </article>
+
       <article class="project" id="launcher" aria-labelledby="launcher-title">
         <div>
           <h3 class="project__title" id="launcher-title">Dual-flywheel launcher</h3>
           <p class="project__meta">IB Physics Extended Essay, 2025 to 2026</p>
           <p>
-            I wanted to measure how spin changes a lacrosse ball&rsquo;s flight, so I designed and built a
+            I wanted to see how spin affects how far a lacrosse ball flies, so I designed and built a
             launcher from FRC parts. A laser-cut plywood frame holds it at 45 degrees, and two NEO Vortex
-            motors each drive a stack of rubber wheels, one above the ball and one below. The speed
-            difference between the wheels sets the spin and their average speed sets the launch speed, so I
-            could change one without changing the other.
+            motors each drive a stack of rubber wheels, one above the ball and one below. Running the wheels at different speeds changes the ball&rsquo;s spin. I kept their average speed
+            the same in every test and held each motor within about 2 RPM of its target. I did not
+            measure the spin itself, or confirm that the ball&rsquo;s exit speed stayed exactly the same.
           </p>
           <p>
-            I launched the ball five times at each of nine settings, from the top wheel spinning 2000 RPM
-            faster than the bottom (topspin) to the reverse (backspin). The average landing distance rose
-            from 2.215 m to 2.451 m, against
-            2.334 m with no spin, as the Magnus effect predicts. The shift was about six times larger than
-            my prediction from published baseball data. Our competition robot&rsquo;s shooter also uses two
+            I made 45 launches, five at each of nine wheel speed differences, from the top wheel spinning 2000 RPM
+            faster than the bottom (topspin) to the reverse (backspin). The strongest backspin setting carried the ball about 12 cm farther than matched wheels, 2.451 m
+            against 2.334 m, and the strongest topspin setting fell short at 2.215 m. The direction agrees with
+            the Magnus effect, but my model predicted a gain of only about 2 cm. I haven&rsquo;t fully
+            explained that gap. Our competition robot&rsquo;s shooter also uses two
             flywheels.
           </p>
         </div>
@@ -203,13 +238,14 @@
           <p class="project__meta">FRC Team 5829, 2026 season, written in Java</p>
           <p>
             Our robot has no turret, so the whole chassis has to aim, and stopping to line up every shot
-            costs time. The ball keeps the robot&rsquo;s velocity after it leaves the shooter, so my code
-            aims at a shifted point instead of the goal, using flight times I measured on the field, and
-            recalculates until the aim settles.
+            costs time. The ball keeps the robot&rsquo;s velocity after it leaves the shooter, so the code aims at a shifted
+            point instead of the goal. It looks up the flight time for that distance and repeats the
+            calculation 15 times so the aim can settle.
           </p>
           <p>
-            In testing it scored on more than 90% of shots taken while moving. I also tuned the PID and
-            feedforward control for the shooter&rsquo;s flywheels.
+            I led the programming, with teammates and mentors contributing to the final code. I also
+            tuned the PID and feedforward control for the shooter&rsquo;s flywheels. Shots still miss when the
+            robot changes direction suddenly.
           </p>
           <p class="project__links">
             <a href="sotm.html">Read the write-up</a>
@@ -225,10 +261,10 @@
 
       <article class="project" id="sim" aria-labelledby="sim-title">
         <div>
-          <h3 class="project__title" id="sim-title">Robot simulator</h3>
-          <p class="project__meta">CloSim, a Unity-based FRC simulator, 2026</p>
+          <h3 class="project__title" id="sim-title">Robot model in CloSim</h3>
+          <p class="project__meta">Earlier project, 2026. CloSim is an existing Unity-based FRC simulator.</p>
           <p>
-            There is one real robot and a lot of people who need time on it. I put a model of ours into
+            Before the 3D simulator above, which is a separate platform, I put a model of ours into
             CloSim, matched its frame size, weight, gearing and drivetrain to the real robot, and wrote its
             auto-aim script. Drivers could practice shooting on the move before the robot was finished.
           </p>
@@ -244,7 +280,7 @@
         <div>
           <h3 class="project__title" id="teach-title">Teaching other programmers</h3>
           <p>
-            I&rsquo;ve mentored five new programmers and wrote the guide they start from. In June 2026 I
+            I&rsquo;ve mentored five programmers and wrote the guide they start from. In June 2026 I
             co-taught a five-day programming camp for new members with two teammates.
           </p>
           <p>
@@ -252,7 +288,8 @@
             into Mandarin. Online, I&rsquo;ve helped teams from California to Brazil and Japan with their
             vision and PID code, and Team 9200 in Brazil sent a certificate of thanks.
           </p>
-          <p>My mentors nominated me for the 2026 FIRST Dean&rsquo;s List Award, one of two students the team put forward.</p>
+          <p>I was a 2026 FIRST Leadership Award (formerly Dean&rsquo;s List) Semi-Finalist, one of two nominees
+            from our 60-member team.</p>
         </div>
       </article>
     </div>
@@ -266,16 +303,55 @@
         <div>
           <h3 class="project__title" id="poster-title">Semantic Chapters for Traceable Question Answering over Long Interview Transcripts</h3>
           <p class="project__meta">
-            Poster at the 2026 AISES National Conference, Portland, Oregon, October 15 to 17. Selected
-            through peer review. Advised by Dr. Qi Yu, School of AI, Tongji University.
+            Accepted Poster, AISES National Conference 2026. Advised by Dr. Qi Yu, School of AI, Tongji University.
           </p>
           <p>
             Our podcast&rsquo;s AI answers questions from hour-long interviews, so every answer needs to
-            point back to what a guest actually said. I split each transcript into topic chapters and
-            search within them, then compared that with keyword search (BM25) and fixed-size chunks on
-            answer accuracy, recall, citation correctness, faithfulness and response time.
+            point back to what a guest actually said. That raised a question: does splitting a transcript into topic chapters help? I compared three
+            methods with the same limit on retrieved text: fixed-size chunks, arbitrary windows matched to
+            chapter lengths, and semantic chapters.
           </p>
-          <p>Chapter-based retrieval improved correct answers by more than 15% over fixed-size chunks.</p>
+          <p>
+            I evaluated three retrieval methods across 239 questions from two benchmark datasets. The results
+            revealed trade-offs between answer accuracy, citation support, and evidence recall, suggesting
+            that the effectiveness of semantic chapter-based retrieval depends on question type and evidence
+            granularity.
+          </p>
+          <p>
+            On QMSum, semantic chapters had the highest rate of fully correct answers and the best citation
+            support but found less of the evidence than fixed-size chunks. On MeetingQA, fixed-size chunks led
+            on every measure. An AI model did the grading, and the findings apply only to the model and
+            questions I tested.
+          </p>
+          <p class="project__links"><a href="https://drive.google.com/file/d/1Q_SJjDfQXxH_rvk2U5ZnN3lfNe-buruc/view">Read the full paper</a></p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== Entrepreneurship ===== -->
+  <section class="section" id="entrepreneurship" aria-labelledby="ent-title">
+    <h2 class="section__title" id="ent-title">Tech Entre&shy;preneur&shy;ship &amp; Innovation</h2>
+    <div class="section__body">
+      <article class="project project--text" aria-labelledby="nd-title">
+        <div>
+          <h3 class="project__title" id="nd-title">NoteDraft</h3>
+          <p class="project__meta">AI music transcription, Diamond Challenge Semi-Finalist</p>
+          <p>
+            A working prototype that turns a recording of piano or string instruments into a MIDI file, which
+            opens as an editable score in notation software such as MuseScore.
+          </p>
+          <p class="project__links"><a href="https://www.notedraft.net/">Visit notedraft.net</a></p>
+        </div>
+      </article>
+      <article class="project project--text" aria-labelledby="st-title">
+        <div>
+          <h3 class="project__title" id="st-title">Smart-Time Management</h3>
+          <p class="project__meta">Weixin Mini Program, 2nd Prize, Weixin Mini Program Global Innovation Challenge</p>
+          <p>
+            Our team of five built a mini program that schedules tasks with AI, predicts how long each one will
+            take for that user, and accepts voice input.
+          </p>
         </div>
       </article>
     </div>
@@ -293,17 +369,26 @@
           <p class="project__meta">Engineering interview podcast. Co-founder, host and developer.</p>
           <p>
             Course catalogs never say what engineers actually do all day, so my co-founder Joshua
-            Babalola and I started asking them. We&rsquo;ve published eight interviews with engineers and
+            Babalola and I started asking them. We&rsquo;ve published nine episodes with engineers and
             scientists from NASA Johnson Space Center, India&rsquo;s space agency ISRO, Google, Honeywell,
             Phillips 66 and others.
           </p>
           <p>
             I built our website in English, French, Spanish and Chinese, using Claude Code as a coding
-            assistant. It has full transcripts and an AI that answers questions using only what guests
-            said. Since July 2026 it has had visitors from 12+ countries, and two students in
-            China recorded our eighth episode on their own.
+            assistant. It has full transcripts and a retrieval-augmented (RAG) AI chatbot that answers questions using what guests
+            said. The site has had visitors from 15+ countries, and two students in China recorded our eighth
+            episode on their own.
           </p>
-          <p class="project__links"><a href="https://thebtbpodcast.com/">Visit thebtbpodcast.com</a></p>
+          <p>
+            We work with Foundations, the student-led engineering education network Joshua founded, where
+            I&rsquo;m vice president. Its lessons quote our interviews. The network has 30 student
+            chapters across 10 countries. Our work so far also includes 20 student ambassadors and 102
+            Q&amp;As.
+          </p>
+          <p class="project__links">
+            <a href="https://thebtbpodcast.com/">Visit thebtbpodcast.com</a>
+            <a href="https://foundations-woad-omega.vercel.app/">Visit Foundations</a>
+          </p>
         </div>
       </article>
 
@@ -313,9 +398,8 @@
           <h3 class="project__title" id="ff-title">Free Fluency</h3>
           <p class="project__meta">Volunteer English teacher</p>
           <p>
-            I taught weekly two-hour online English classes to eight girls in Afghanistan, using slides
-            about each other&rsquo;s cultures and question games. By the end, all eight could hold a
-            conversation in English. I also wrote Mandarin lesson materials for the program.
+            I taught weekly two-hour online English classes to eight students in Afghanistan, using slides about each other&rsquo;s
+            cultures and question games to practice conversation. I also wrote Mandarin lesson materials for the program.
           </p>
         </div>
       </article>
@@ -327,7 +411,7 @@
           <p class="project__meta">Public relations coordinator</p>
           <p>
             I organized three concerts at elder care homes and neighborhood venues around Houston, and
-            led rehearsals for performers aged 12 to 18.
+            led rehearsals for performers aged 12 to 18. Our Girl Up benefit concert raised more than $6,000.
           </p>
         </div>
       </article>
@@ -381,16 +465,20 @@
     <h2 class="section__title" id="rec-title">Recognition</h2>
     <div class="section__body">
       <ul class="facts">
-        <li><strong>TEAMS engineering competition, 2026</strong>Texas state champion, then 1st in Mathematical Modeling and 2nd overall at nationals, out of 194 teams
+        <li><strong>TEAMS Engineering Competition, 2026</strong>1st nationally in Mathematical Modeling (194 teams) and Texas State Champion
           <figure class="facts__photo">
             <img src="images/teams-championship.jpg" width="1100" height="825" loading="lazy" alt="David and his TEAMS teammates in formal dress, with an adult from their group, holding a tall trophy in a hotel ballroom." />
             <figcaption>My team with our trophy at the TEAMS championship.</figcaption>
           </figure>
         </li>
-        <li><strong>FIRST Dean&rsquo;s List Award nominee, 2026</strong>One of two students nominated by Team 5829</li>
+        <li><strong>WCP SimsGiving FRC Simulator Tournament</strong>Overall Champion (Superfinals) and Division Champion, as captain and driver of the winning alliance (358 teams worldwide)</li>
+        <li><strong>FIRST Leadership Award (formerly Dean&rsquo;s List) Semi-Finalist, 2026</strong>One of two nominees from 60-member Team 5829</li>
+        <li><strong>Innovation in Control Award</strong>Individual award from The Awty International School</li>
+        <li><strong>Diamond Challenge Semi-Finalist, 2026</strong>Business and Social Innovation, for AI music product design (NoteDraft)</li>
+        <li><strong>Weixin Mini Program Global Innovation Challenge</strong>2nd Prize, for Smart-Time Management</li>
         <li><strong>National Merit Commended Student, 2026</strong>2027 National Merit Scholarship Program</li>
         <li><strong>College Board National Recognition Program, 2026</strong>School Recognition Award, for a PSAT score in the top 10% at my school</li>
-        <li><strong>Diamond Challenge semifinalist, 2026</strong>With a partner, for an AI app that turns a music recording into editable sheet music</li>
+        
       </ul>
     </div>
   </section>
@@ -408,7 +496,7 @@
 
 <footer class="site-footer">
   <p>&copy; 2026 Zhihao David Cui</p>
-  <p>Last updated October 2026</p>
+  <p>Last updated December 2026</p>
 </footer>
 
 <script>
